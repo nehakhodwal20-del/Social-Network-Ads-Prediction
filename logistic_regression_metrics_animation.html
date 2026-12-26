@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistic Regression - Model Performance</title>
+<style>
+  :root { --bg:#0b1220; --panel:#121d31; --text:#edf3ff; --muted:#9aabc5; --accent:#61d6c5; --blue:#77a7ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px;
+         font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--text);
+         background:radial-gradient(circle at 15% 10%,#1d3455 0,transparent 36%),var(--bg); }
+  .wrap { width:min(900px,100%); }
+  .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:2px; font-size:12px; font-weight:700; }
+  h1 { margin:10px 0 8px; font-size:clamp(25px,4vw,38px); }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .card { background:linear-gradient(145deg,#17253c,#101a2b); border:1px solid #2b3c57;
+          border-radius:18px; padding:22px; box-shadow:0 14px 35px #0005; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .name { color:#c7d4e9; font-size:15px; font-weight:600; }
+  .value { font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .track { height:12px; background:#29364b; border-radius:20px; overflow:hidden; margin-top:18px; }
+  .bar { height:100%; width:0; border-radius:20px; background:linear-gradient(90deg,var(--blue),var(--accent));
+         transition:width 1.7s cubic-bezier(.2,.8,.2,1); }
+  .note { margin-top:24px; padding:16px 18px; border-left:3px solid var(--accent);
+          background:#122638; color:#c9d9e9; border-radius:8px; line-height:1.5; }
+  .footer { display:flex; justify-content:space-between; align-items:center; margin-top:18px; color:var(--muted); font-size:12px; }
+  button { background:var(--accent); color:#071722; border:0; padding:10px 16px; border-radius:9px;
+           font-weight:700; cursor:pointer; }
+  @media(max-width:560px){ .grid{grid-template-columns:1fr;} body{padding:18px;} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">Machine Learning • Classification</div>
+  <h1>Logistic Regression — Performance</h1>
+  <p class="sub">Social Network Ads | Model evaluation metrics</p>
+
+  <section class="grid" aria-label="Model metrics">
+    <article class="card">
+      <div class="top"><span class="name">Accuracy</span><span class="value" data-value="93">0%</span></div>
+      <div class="track"><div class="bar" data-width="93"></div></div>
+    </article>
+    <article class="card">
+      <div class="top"><span class="name">Precision · Class 1</span><span class="value" data-value="83">0%</span></div>
+      <div class="track"><div class="bar" data-width="83"></div></div>
+    </article>
+    <article class="card">
+      <div class="top"><span class="name">Recall · Class 1</span><span class="value" data-value="96">0%</span></div>
+      <div class="track"><div class="bar" data-width="96"></div></div>
+    </article>
+    <article class="card">
+      <div class="top"><span class="name">F1-score · Class 1</span><span class="value" data-value="89">0%</span></div>
+      <div class="track"><div class="bar" data-width="89"></div></div>
+    </article>
+  </section>
+
+  <div class="note"><strong>Quick interpretation:</strong> The model correctly classifies 93% of the test samples. For Class 1, it identifies 96% of actual positive cases (recall), with 83% precision.</div>
+  <div class="footer"><span>Animated metric dashboard • HTML / CSS / JavaScript</span><button onclick="animateMetrics()">Replay animation ↻</button></div>
+</main>
+<script>
+function animateMetrics() {
+  document.querySelectorAll('.value').forEach(el => {
+    const target = Number(el.dataset.value);
+    const start = performance.now();
+    const duration = 1500;
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + '%';
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    el.textContent = '0%';
+    requestAnimationFrame(tick);
+  });
+  document.querySelectorAll('.bar').forEach(el => {
+    el.style.width = '0';
+    requestAnimationFrame(() => { el.style.width = el.dataset.width + '%'; });
+  });
+}
+window.addEventListener('DOMContentLoaded', animateMetrics);
+</script>
+</body>
+</html>
